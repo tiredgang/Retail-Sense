@@ -1,0 +1,1 @@
+"""RetailSense Streamlit dashboard package."""

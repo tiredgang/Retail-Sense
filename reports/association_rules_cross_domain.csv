@@ -1,0 +1,11 @@
+antecedents,consequents,support,confidence,lift,leverage,conviction,mining_scope
+Produk=Tumbler/Sedotan,"Domain=Konservasi & Lingkungan, Material=Stainless",0.0569800569800569,0.9523809523809524,15.918367346938776,0.0534005405800277,19.743589743589723,"attribute co-occurrence, bukan customer checkout basket"
+"Produk=Tumbler/Sedotan, Wilayah=Jabodetabek","Domain=Konservasi & Lingkungan, Material=Stainless",0.0512820512820512,0.9473684210526316,15.834586466165412,0.0480434412058343,17.863247863247846,"attribute co-occurrence, bukan customer checkout basket"
+"Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan",Material=Stainless,0.0569800569800569,1.0,13.0,0.0525969756738987,inf,"attribute co-occurrence, bukan customer checkout basket"
+"Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan, Wilayah=Jabodetabek",Material=Stainless,0.0512820512820512,1.0,13.0,0.0473372781065088,inf,"attribute co-occurrence, bukan customer checkout basket"
+Produk=Tumbler/Sedotan,Material=Stainless,0.0569800569800569,0.9523809523809524,12.38095238095238,0.0523778216085908,19.384615384615365,"attribute co-occurrence, bukan customer checkout basket"
+"Produk=Tumbler/Sedotan, Wilayah=Jabodetabek",Material=Stainless,0.0512820512820512,0.9473684210526316,12.315789473684209,0.0471181240412009,17.538461538461522,"attribute co-occurrence, bukan customer checkout basket"
+Produk=Selam/Renang,"Domain=Perlengkapan Laut, Harga=100rb-250rb",0.0797720797720797,0.8484848484848485,9.306818181818182,0.0712007207733703,5.998290598290599,"attribute co-occurrence, bukan customer checkout basket"
+"Domain=Perlengkapan Laut, Harga=100rb-250rb",Produk=Selam/Renang,0.0797720797720797,0.8749999999999999,9.30681818181818,0.0712007207733703,7.247863247863242,"attribute co-occurrence, bukan customer checkout basket"
+"Domain=Camping & Hiking, Fitur=Portabel","Fitur=Lipat, Wilayah=Jabodetabek",0.0569800569800569,0.5405405405405406,8.249118683901294,0.0500726455142409,2.033852857382269,"attribute co-occurrence, bukan customer checkout basket"
+"Fitur=Lipat, Wilayah=Jabodetabek","Domain=Camping & Hiking, Fitur=Portabel",0.0569800569800569,0.8695652173913044,8.249118683901292,0.0500726455142409,6.858499525166196,"attribute co-occurrence, bukan customer checkout basket"

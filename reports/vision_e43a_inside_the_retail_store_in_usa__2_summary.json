@@ -1,0 +1,104 @@
+{
+  "video_filename": "E43A inside the Retail store in USA #2.mp4",
+  "video_path": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\data\\videos\\E43A inside the Retail store in USA #2.mp4",
+  "output_video_path": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\data\\exports\\vision\\e43a_inside_the_retail_store_in_usa__2_tracked.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "frame_count": 1813,
+  "processed_frames": 905,
+  "duration_sec": 60.43,
+  "frame_stride": 2,
+  "model_name": "yolov8n.pt",
+  "tracker_name": "bytetrack.yaml",
+  "roi_config": {
+    "type": "full",
+    "name": "Full Frame"
+  },
+  "roi_name": "Full Frame",
+  "grace_period_sec": 2.0,
+  "min_hits": 2,
+  "raw_track_ids_seen": 36,
+  "total_unique_visitors": 34,
+  "total_dwell_events": 34,
+  "total_entry_exit_events": 72,
+  "avg_dwell_sec": 5.96,
+  "longest_dwell_sec": 42.8,
+  "median_dwell_sec": 2.37,
+  "processing_time_sec": 139.86,
+  "timeline": [
+    {
+      "window_start_sec": 0,
+      "window_end_sec": 5,
+      "active_unique_visitors": 9
+    },
+    {
+      "window_start_sec": 5,
+      "window_end_sec": 10,
+      "active_unique_visitors": 7
+    },
+    {
+      "window_start_sec": 10,
+      "window_end_sec": 15,
+      "active_unique_visitors": 9
+    },
+    {
+      "window_start_sec": 15,
+      "window_end_sec": 20,
+      "active_unique_visitors": 10
+    },
+    {
+      "window_start_sec": 20,
+      "window_end_sec": 25,
+      "active_unique_visitors": 5
+    },
+    {
+      "window_start_sec": 25,
+      "window_end_sec": 30,
+      "active_unique_visitors": 9
+    },
+    {
+      "window_start_sec": 30,
+      "window_end_sec": 35,
+      "active_unique_visitors": 7
+    },
+    {
+      "window_start_sec": 35,
+      "window_end_sec": 40,
+      "active_unique_visitors": 3
+    },
+    {
+      "window_start_sec": 40,
+      "window_end_sec": 45,
+      "active_unique_visitors": 4
+    },
+    {
+      "window_start_sec": 45,
+      "window_end_sec": 50,
+      "active_unique_visitors": 4
+    },
+    {
+      "window_start_sec": 50,
+      "window_end_sec": 55,
+      "active_unique_visitors": 4
+    },
+    {
+      "window_start_sec": 55,
+      "window_end_sec": 60,
+      "active_unique_visitors": 3
+    },
+    {
+      "window_start_sec": 60,
+      "window_end_sec": 65,
+      "active_unique_visitors": 2
+    }
+  ],
+  "artifacts": {
+    "summary_json": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\vision_e43a_inside_the_retail_store_in_usa__2_summary.json",
+    "dwell_csv": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\vision_e43a_inside_the_retail_store_in_usa__2_dwell.csv",
+    "events_csv": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\vision_e43a_inside_the_retail_store_in_usa__2_events.csv",
+    "timeline_csv": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\vision_e43a_inside_the_retail_store_in_usa__2_timeline.csv",
+    "annotated_video": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\data\\exports\\vision\\e43a_inside_the_retail_store_in_usa__2_tracked.mp4"
+  },
+  "processed_at": "2026-12-25T17:54:33.897373+00:00"
+}

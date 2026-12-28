@@ -1,0 +1,22 @@
+{
+  "module": "Sentiment Analysis (Indonesian Product Reviews)",
+  "status": "unavailable",
+  "display_label": "Unavailable-Data State — Belum Ada Data Ulasan Produk",
+  "reason": "Dataset Google Drive dan direktori lokal tidak memuat teks ulasan pelanggan (review_text / review_date). Sesuai aturan integritas data, sistem tidak membuat ulasan sintetis maupun skor sentimen palsu.",
+  "n_texts_received": 0,
+  "positive": null,
+  "negative": null,
+  "neutral": null,
+  "results": [],
+  "synthetic_data_used": false,
+  "target_categories": [
+    "Hiking backpacks",
+    "Hiking shoes",
+    "Camping tents",
+    "Sleeping bags",
+    "Hiking jackets",
+    "Outdoor accessories"
+  ],
+  "next_step": "Unggah CSV/XLSX berisi kolom ulasan produk Bahasa Indonesia (mis. product_name, review_text, rating, review_date) untuk mengaktifkan pelatihan & evaluasi NLP.",
+  "checked_at_utc": "2026-12-25T17:47:12.011916+00:00"
+}

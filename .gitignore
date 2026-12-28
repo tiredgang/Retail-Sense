@@ -1,0 +1,61 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs
+logs/
+
+# Video files
+videos/
+data/videos/
+data/exports/vision/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Private datasets
+data/raw/
+data/processed/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Videos
+videos/
+data/videos/
+data/exports/vision/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets
+.env
+.env.*
+# Sensitive evaluation outputs
+reports/classification_misclassifications.csv
+reports/regression_test_predictions.csv
+reports/regression_top_errors.csv
+reports/vision_all_sessions.json

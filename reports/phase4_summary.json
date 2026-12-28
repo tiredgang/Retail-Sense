@@ -1,0 +1,9 @@
+{
+  "pipeline": "Phase 4 — Core ML",
+  "executed_at_utc": "2026-12-25T17:17:03.992689+00:00",
+  "random_state": 42,
+  "association_scope": "attribute co-occurrence, bukan customer checkout basket",
+  "association_rules_fpgrowth": 173,
+  "classification_best_model": "random_forest",
+  "regression_best_model": "ridge"
+}

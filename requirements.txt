@@ -1,0 +1,23 @@
+# RetailSense — Final Requirements (Python 3.11 | Windows CPU-first, 8 GB RAM)
+# Note: sqlite3 is part of the Python standard library (no install required).
+# Note: For PyTorch CPU-only wheel on Windows, install torch with:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+
+streamlit>=1.40
+plotly>=5.24
+pandas>=2.2,<3.1
+numpy>=1.26,<2.2
+scikit-learn>=1.5
+mlxtend>=0.23
+Sastrawi>=1.0.1
+opencv-python-headless>=4.10
+feedparser>=6.0
+requests>=2.32
+ultralytics>=8.3
+lap>=0.5
+torch>=2.1
+python-pptx>=1.0
+openpyxl>=3.1
+matplotlib>=3.8
+seaborn>=0.13
+joblib>=1.4

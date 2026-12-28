@@ -1,0 +1,133 @@
+{
+  "module": "Association Rule Mining",
+  "option": "Option B",
+  "mining_scope_label": "attribute co-occurrence, bukan customer checkout basket",
+  "warning": "Dataset tidak memiliki transaction_id/order_id/customer_id. Hasil ini merepresentasikan ko-kemunculan atribut produk pada 351 listing Tokopedia (attribute co-occurrence, bukan customer checkout basket). Tidak ada transaksi yang dikarang.",
+  "parameters": {
+    "min_support": 0.05,
+    "min_confidence": 0.5,
+    "min_lift": 1.2,
+    "unique_items": 31
+  },
+  "basket_stats": {
+    "n_listings": 351,
+    "avg_items_per_listing": 5.08,
+    "min_items": 3,
+    "max_items": 8,
+    "kept_title_attribute_tokens": {
+      "Fitur=Lipat": 33,
+      "Fitur=Portabel": 47,
+      "Fitur=Waterproof": 17,
+      "Material=Stainless": 27,
+      "Produk=Kompos/Sampah": 27,
+      "Produk=Pancing": 15,
+      "Produk=Selam/Renang": 33,
+      "Produk=Tas/Organizer": 95,
+      "Produk=Tumbler/Sedotan": 21
+    },
+    "missing_tiers_omitted_note": "Missing Harga (85 rows), Terjual (64 rows), Rating (79 rows), and shifted/unknown Wilayah are omitted from itemsets so rules reflect only observed attributes."
+  },
+  "comparison": {
+    "apriori": {
+      "frequent_itemsets": 139,
+      "rules_count": 173,
+      "runtime_ms": 16.43,
+      "max_lift": 15.9184
+    },
+    "fpgrowth": {
+      "frequent_itemsets": 139,
+      "rules_count": 173,
+      "runtime_ms": 238.49,
+      "max_lift": 15.9184
+    },
+    "itemset_counts_match": true,
+    "rule_counts_match": true
+  },
+  "top_10_rules": [
+    {
+      "antecedents": "Domain=Konservasi & Lingkungan, Material=Stainless",
+      "consequents": "Produk=Tumbler/Sedotan",
+      "support": 0.057,
+      "confidence": 0.9524,
+      "lift": 15.9184,
+      "interpretation_id": "Listing dengan atribut [Domain=Konservasi & Lingkungan, Material=Stainless] memiliki peluang 95.2% juga memiliki [Produk=Tumbler/Sedotan] (support 5.7%, lift 15.92x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Produk=Tumbler/Sedotan",
+      "consequents": "Domain=Konservasi & Lingkungan, Material=Stainless",
+      "support": 0.057,
+      "confidence": 0.9524,
+      "lift": 15.9184,
+      "interpretation_id": "Listing dengan atribut [Produk=Tumbler/Sedotan] memiliki peluang 95.2% juga memiliki [Domain=Konservasi & Lingkungan, Material=Stainless] (support 5.7%, lift 15.92x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Domain=Konservasi & Lingkungan, Material=Stainless, Wilayah=Jabodetabek",
+      "consequents": "Produk=Tumbler/Sedotan",
+      "support": 0.0513,
+      "confidence": 0.9474,
+      "lift": 15.8346,
+      "interpretation_id": "Listing dengan atribut [Domain=Konservasi & Lingkungan, Material=Stainless, Wilayah=Jabodetabek] memiliki peluang 94.7% juga memiliki [Produk=Tumbler/Sedotan] (support 5.1%, lift 15.83x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Produk=Tumbler/Sedotan, Wilayah=Jabodetabek",
+      "consequents": "Domain=Konservasi & Lingkungan, Material=Stainless",
+      "support": 0.0513,
+      "confidence": 0.9474,
+      "lift": 15.8346,
+      "interpretation_id": "Listing dengan atribut [Produk=Tumbler/Sedotan, Wilayah=Jabodetabek] memiliki peluang 94.7% juga memiliki [Domain=Konservasi & Lingkungan, Material=Stainless] (support 5.1%, lift 15.83x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Domain=Konservasi & Lingkungan, Material=Stainless",
+      "consequents": "Produk=Tumbler/Sedotan, Wilayah=Jabodetabek",
+      "support": 0.0513,
+      "confidence": 0.8571,
+      "lift": 15.8346,
+      "interpretation_id": "Listing dengan atribut [Domain=Konservasi & Lingkungan, Material=Stainless] memiliki peluang 85.7% juga memiliki [Produk=Tumbler/Sedotan, Wilayah=Jabodetabek] (support 5.1%, lift 15.83x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Produk=Tumbler/Sedotan",
+      "consequents": "Domain=Konservasi & Lingkungan, Material=Stainless, Wilayah=Jabodetabek",
+      "support": 0.0513,
+      "confidence": 0.8571,
+      "lift": 15.8346,
+      "interpretation_id": "Listing dengan atribut [Produk=Tumbler/Sedotan] memiliki peluang 85.7% juga memiliki [Domain=Konservasi & Lingkungan, Material=Stainless, Wilayah=Jabodetabek] (support 5.1%, lift 15.83x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan",
+      "consequents": "Material=Stainless",
+      "support": 0.057,
+      "confidence": 1.0,
+      "lift": 13.0,
+      "interpretation_id": "Listing dengan atribut [Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan] memiliki peluang 100.0% juga memiliki [Material=Stainless] (support 5.7%, lift 13.00x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan, Wilayah=Jabodetabek",
+      "consequents": "Material=Stainless",
+      "support": 0.0513,
+      "confidence": 1.0,
+      "lift": 13.0,
+      "interpretation_id": "Listing dengan atribut [Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan, Wilayah=Jabodetabek] memiliki peluang 100.0% juga memiliki [Material=Stainless] (support 5.1%, lift 13.00x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Material=Stainless",
+      "consequents": "Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan, Wilayah=Jabodetabek",
+      "support": 0.0513,
+      "confidence": 0.6667,
+      "lift": 13.0,
+      "interpretation_id": "Listing dengan atribut [Material=Stainless] memiliki peluang 66.7% juga memiliki [Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan, Wilayah=Jabodetabek] (support 5.1%, lift 13.00x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    },
+    {
+      "antecedents": "Material=Stainless",
+      "consequents": "Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan",
+      "support": 0.057,
+      "confidence": 0.7407,
+      "lift": 13.0,
+      "interpretation_id": "Listing dengan atribut [Material=Stainless] memiliki peluang 74.1% juga memiliki [Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan] (support 5.7%, lift 13.00x dibanding acak). Catatan: ini adalah ko-kemunculan atribut listing, bukan basket transaksi pelanggan."
+    }
+  ],
+  "artifacts": {
+    "apriori_csv": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\association_rules_apriori.csv",
+    "fpgrowth_csv": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\association_rules_fpgrowth.csv",
+    "figure": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\fig_association_rules.png"
+  }
+}

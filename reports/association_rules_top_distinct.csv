@@ -1,0 +1,9 @@
+antecedents,consequents,support,confidence,lift,leverage,conviction,mining_scope
+"Domain=Konservasi & Lingkungan, Material=Stainless",Produk=Tumbler/Sedotan,0.0569800569800569,0.9523809523809524,15.918367346938776,0.0534005405800277,19.743589743589723,"attribute co-occurrence, bukan customer checkout basket"
+Produk=Tumbler/Sedotan,"Domain=Konservasi & Lingkungan, Material=Stainless",0.0569800569800569,0.9523809523809524,15.918367346938776,0.0534005405800277,19.743589743589723,"attribute co-occurrence, bukan customer checkout basket"
+"Domain=Konservasi & Lingkungan, Material=Stainless","Produk=Tumbler/Sedotan, Wilayah=Jabodetabek",0.0512820512820512,0.8571428571428571,15.834586466165412,0.0480434412058343,6.621082621082619,"attribute co-occurrence, bukan customer checkout basket"
+Produk=Tumbler/Sedotan,"Domain=Konservasi & Lingkungan, Material=Stainless, Wilayah=Jabodetabek",0.0512820512820512,0.8571428571428571,15.834586466165412,0.0480434412058343,6.621082621082619,"attribute co-occurrence, bukan customer checkout basket"
+"Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan",Material=Stainless,0.0569800569800569,1.0,13.0,0.0525969756738987,inf,"attribute co-occurrence, bukan customer checkout basket"
+Material=Stainless,"Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan, Wilayah=Jabodetabek",0.0512820512820512,0.6666666666666666,13.0,0.0473372781065088,2.846153846153846,"attribute co-occurrence, bukan customer checkout basket"
+Material=Stainless,"Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan",0.0569800569800569,0.7407407407407407,12.999999999999998,0.0525969756738987,3.637362637362637,"attribute co-occurrence, bukan customer checkout basket"
+"Domain=Konservasi & Lingkungan, Produk=Tumbler/Sedotan","Material=Stainless, Wilayah=Jabodetabek",0.0512820512820512,0.8999999999999999,12.636,0.0472236426652381,9.287749287749278,"attribute co-occurrence, bukan customer checkout basket"

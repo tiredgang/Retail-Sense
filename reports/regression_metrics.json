@@ -1,0 +1,202 @@
+{
+  "module": "Regression (Product Price Estimation — log1p IDR)",
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 5,
+  "n_total_cleaned": 351,
+  "n_used_verified_prices": 266,
+  "n_price_primary": 249,
+  "n_price_recovered_asli": 17,
+  "n_train": 212,
+  "n_test": 54,
+  "target": "log1p(harga_clean)",
+  "target_idr_summary": {
+    "min": 500.0,
+    "q25": 34644.25,
+    "median": 135000.0,
+    "mean": 237069.81,
+    "q75": 261052.0,
+    "max": 6475000.0
+  },
+  "features_used": [
+    "nama_text",
+    "domain_group",
+    "region",
+    "log1p_terjual",
+    "rating_clean",
+    "terjual_missing",
+    "rating_missing"
+  ],
+  "features_excluded_leakage_prevention": [
+    "harga_clean",
+    "harga_asli_numeric",
+    "price_source",
+    "discount_badge",
+    "knowledge_doc",
+    "link",
+    "embedding_tokped.npy"
+  ],
+  "domain_bias_warning": "Keyword `perlengkapan hiking` hanya memiliki 5/59 (8.5%) harga terverifikasi setelah recovery `Harga Asli` akibat perubahan CSS selector saat scraping. Model harga bias ke domain dengan cakupan harga tinggi.",
+  "price_coverage_by_keyword": {
+    "alat ukur kualitas udara": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "bibit pohon": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "kaos relawan lingkungan": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "komposter": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "lensa tele kamera": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "perlengkapan berkemah": {
+      "total": 60,
+      "priced": 29,
+      "coverage_pct": 48.3
+    },
+    "perlengkapan hiking": {
+      "total": 59,
+      "priced": 5,
+      "coverage_pct": 8.5
+    },
+    "perlengkapan kebun binatang": {
+      "total": 3,
+      "priced": 3,
+      "coverage_pct": 100.0
+    },
+    "perlengkapan laut": {
+      "total": 60,
+      "priced": 60,
+      "coverage_pct": 100.0
+    },
+    "perlengkapan wisata": {
+      "total": 59,
+      "priced": 59,
+      "coverage_pct": 100.0
+    },
+    "pupuk kompos": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "rompi lapangan": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "sedotan stainless": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "tas belanja kain": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "tempat sampah pilah": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    },
+    "tumbler stainless": {
+      "total": 10,
+      "priced": 10,
+      "coverage_pct": 100.0
+    }
+  },
+  "models": {
+    "ridge": {
+      "cv_train_log_scale": {
+        "mae_mean": 0.7367,
+        "rmse_mean": 1.0056,
+        "r2_mean": 0.5376,
+        "r2_std": 0.0611
+      },
+      "train": {
+        "log_scale": {
+          "mae": 0.5,
+          "rmse": 0.6824,
+          "r2": 0.7961
+        },
+        "idr_scale": {
+          "mae_idr": 118202.95,
+          "rmse_idr": 514893.42,
+          "medae_idr": 26561.51,
+          "r2_idr": 0.288
+        }
+      },
+      "test": {
+        "log_scale": {
+          "mae": 0.6464,
+          "rmse": 0.9284,
+          "r2": 0.558
+        },
+        "idr_scale": {
+          "mae_idr": 128463.32,
+          "rmse_idr": 320897.71,
+          "medae_idr": 36710.43,
+          "r2_idr": 0.0664
+        }
+      },
+      "overfitting_gap_log_r2": 0.2381
+    },
+    "random_forest": {
+      "cv_train_log_scale": {
+        "mae_mean": 0.7454,
+        "rmse_mean": 1.0463,
+        "r2_mean": 0.5,
+        "r2_std": 0.1073
+      },
+      "train": {
+        "log_scale": {
+          "mae": 0.3164,
+          "rmse": 0.5005,
+          "r2": 0.8903
+        },
+        "idr_scale": {
+          "mae_idr": 74621.39,
+          "rmse_idr": 377353.61,
+          "medae_idr": 12774.92,
+          "r2_idr": 0.6176
+        }
+      },
+      "test": {
+        "log_scale": {
+          "mae": 0.68,
+          "rmse": 1.0269,
+          "r2": 0.4594
+        },
+        "idr_scale": {
+          "mae_idr": 127121.93,
+          "rmse_idr": 321064.17,
+          "medae_idr": 29425.32,
+          "r2_idr": 0.0654
+        }
+      },
+      "overfitting_gap_log_r2": 0.4309
+    }
+  },
+  "best_model_by_test_log_rmse": "ridge",
+  "artifacts": {
+    "ridge_model": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\models\\regression\\ridge_price.joblib",
+    "rf_model": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\models\\regression\\random_forest_price.joblib",
+    "predictions_csv": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\regression_test_predictions.csv",
+    "top_errors_csv": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\regression_top_errors.csv",
+    "diagnostics_figure": "C:\\Users\\LENOVO\\Desktop\\RetailSense\\reports\\fig_regression_diagnostics.png"
+  }
+}
