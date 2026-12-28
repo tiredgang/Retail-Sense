@@ -3,43 +3,38 @@
 __pycache__/
 *.py[cod]
 *.pyd
+*.so
+*$py.class
 
-# Virtual Environment
+# Virtual environments
 .venv/
 venv/
 env/
+ENV/
+.conda/
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
+.envrc
+.streamlit/secrets.toml
+.pypirc
 
 # IDE
 .vscode/
+.idea/
 
 # Streamlit
 .streamlit/secrets.toml
 
-# Logs
+# Logs and temporary files
 logs/
-
-# Video files
-videos/
-data/videos/
-data/exports/vision/
-
-# Database
-*.db
-*.sqlite
-*.sqlite3
+*.log
+tempCodeRunnerFile.py
 
 # Private datasets
 data/raw/
 data/processed/
-
-# Virtual environment
-.venv/
-venv/
-env/
 
 # Videos
 videos/
@@ -51,11 +46,21 @@ data/exports/vision/
 *.sqlite
 *.sqlite3
 
-# Secrets
-.env
-.env.*
 # Sensitive evaluation outputs
 reports/classification_misclassifications.csv
 reports/regression_test_predictions.csv
 reports/regression_top_errors.csv
 reports/vision_all_sessions.json
+
+# Testing and cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Build files
+build/
+dist/
+*.egg-info/
