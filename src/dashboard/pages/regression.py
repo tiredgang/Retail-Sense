@@ -92,10 +92,12 @@ def render() -> None:
             plotly_dark_layout(fig2, "Residual Plot (Actual − Predicted, log1p IDR)", height=350)
             st.plotly_chart(fig2, use_container_width=True)
 
-    st.markdown("#### Top Error Terbesar (Skala IDR)")
+    st.markdown("#### Top 5 Error Terbesar (Skala IDR)")
     if not top_err_df.empty:
         st.dataframe(
-            top_err_df[top_err_df["model"] == sel_model][
+            top_err_df[top_err_df["model"] == sel_model]
+            .sort_values("abs_error_idr", ascending=False)
+            .head(5)[
                 ["row_index", "domain_group", "nama_clean", "actual_idr", "predicted_idr", "abs_error_idr"]
             ],
             use_container_width=True,

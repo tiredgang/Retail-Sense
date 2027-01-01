@@ -74,7 +74,11 @@ def render() -> None:
                 | view["matched_keywords"].astype(str).str.contains(s, case=False, na=False)
             ]
 
-        st.caption(f"Menampilkan `{len(view)}` artikel")
+        st.caption(
+            f"Menampilkan `{len(view)}` artikel · "
+            "Catatan metodologis: filter relevansi berbasis keyword umum/longgar (`wisata`, `lingkungan`, `laut`, `ritel`, dll.), "
+            "sehingga berita non-produk tetap dapat terjaring dan memerlukan kurasi lanjutan."
+        )
         st.dataframe(
             view[["source", "matched_keywords", "title", "published", "link"]],
             use_container_width=True,

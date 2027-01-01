@@ -106,7 +106,28 @@ def render() -> None:
 
     c3, c4 = st.columns(2)
     with c3:
-        st.markdown("#### Konfigurasi Modul")
+        st.markdown("#### Konfigurasi Modul & Daftar 10 Halaman")
+        pages_df = pd.DataFrame(
+            [
+                {"No": i, "Halaman": name, "Status": "Active"}
+                for i, name in enumerate(
+                    [
+                        "Overview",
+                        "Dataset Explorer",
+                        "Association Analysis",
+                        "Classification",
+                        "Regression",
+                        "Visitor Analytics",
+                        "Sentiment Analysis",
+                        "Brand Monitoring",
+                        "Reports & Exports",
+                        "Settings",
+                    ],
+                    start=1,
+                )
+            ]
+        )
+        st.dataframe(pages_df, use_container_width=True, hide_index=True)
         st.json(
             {
                 "association_scope_label": ASSOCIATION_MODE_LABEL,

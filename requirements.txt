@@ -11,6 +11,7 @@ scikit-learn>=1.5
 mlxtend>=0.23
 Sastrawi>=1.0.1
 opencv-python-headless>=4.10
+av>=12.0
 feedparser>=6.0
 requests>=2.32
 ultralytics>=8.3

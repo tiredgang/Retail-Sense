@@ -129,6 +129,45 @@ def get_db_table_counts() -> dict[str, int]:
         return {t: int(conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]) for t in tables}
 
 
+# Scene deduplication mapping (preserves all DB rows; prevents double-counting in aggregates)
+SCENE_GROUPS: dict[str, tuple[str, str, bool]] = {
+    "footage_cctv_retail_1Q3.mp4": ("scene_a_110s", "Scene A", True),
+    "footage cctv retail (2).mp4": ("scene_a_110s", "Scene A", False),
+    "E43A inside the Retail store in USA #2.mp4": ("scene_b_60s", "Scene B", True),
+    "footage_cctv_retail_1xe.mp4": ("scene_b_60s", "Scene B", False),
+}
+
+
+def annotate_visitor_sessions(df: pd.DataFrame) -> pd.DataFrame:
+    """Attach `unique_scene_group`, `is_scene_primary`, and `scene_status` columns."""
+    if df.empty:
+        return df
+    out = df.copy()
+    groups = []
+    primaries = []
+    statuses = []
+    seen_primary_groups: set[str] = set()
+    for _, row in out.iterrows():
+        fname = str(row["video_filename"])
+        if fname in SCENE_GROUPS:
+            grp, label, is_rep = SCENE_GROUPS[fname]
+        else:
+            grp, label, is_rep = f"custom_{fname}", "Custom", True
+        # Ensure at most 1 primary row per scene group
+        is_primary = bool(is_rep and grp not in seen_primary_groups)
+        if is_primary:
+            seen_primary_groups.add(grp)
+        groups.append(grp)
+        primaries.append(is_primary)
+        statuses.append(
+            f"Primer ({label})" if is_primary else "Duplikat adegan / beda resolusi/stride"
+        )
+    out["unique_scene_group"] = groups
+    out["is_scene_primary"] = primaries
+    out["scene_status"] = statuses
+    return out
+
+
 def read_text_file(path: Path) -> str:
     if not path.exists():
         return ""

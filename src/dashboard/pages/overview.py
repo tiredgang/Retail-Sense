@@ -9,6 +9,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.dashboard.data_access import (
+    annotate_visitor_sessions,
     get_db_table_counts,
     load_association_metrics,
     load_classification_metrics,
@@ -44,22 +45,29 @@ def render() -> None:
         ],
     )
 
-    # Deduplicate the 2 identical scenes (E43A 720p & footage_cctv_retail_1xe 1080p)
+    # Deduplicate using SCENE_GROUPS (1 representative session per unique scene)
+    sessions_df = annotate_visitor_sessions(sessions_df)
     unique_scene_visitors = 0
     avg_dwell_display = "N/A"
+    visitors_sub = "Belum ada sesi tracking"
     dwell_sub = "Belum ada sesi tracking"
     if not sessions_df.empty:
-        # Take session 1 (1Q3) + session 2 (E43A 720p), flag session 3 (1xe 1080p) as duplicate scene
-        primary_sessions = sessions_df[sessions_df["video_filename"] != "footage_cctv_retail_1xe.mp4"]
+        primary_sessions = sessions_df[sessions_df["is_scene_primary"] == True]
+        n_unique_scenes = int(primary_sessions["unique_scene_group"].nunique())
+        n_total_sessions = int(len(sessions_df))
         unique_scene_visitors = int(primary_sessions["total_unique_visitors"].sum())
         weighted_dwell = (
             (primary_sessions["avg_dwell_sec"] * primary_sessions["total_dwell_events"]).sum()
             / max(1, primary_sessions["total_dwell_events"].sum())
         )
         avg_dwell_display = f"{weighted_dwell:.2f} s"
+        visitors_sub = (
+            f"{n_unique_scenes} adegan unik, {n_total_sessions} sesi tercatat "
+            "(duplikat adegan dikeluarkan dari agregat)"
+        )
         dwell_sub = (
-            f"Rata-rata tertimbang 2 adegan unik "
-            f"(1Q3: 8.63 s · E43A 720p: 5.96 s; 1xe 1080p tidak digandakan)"
+            f"Rata-rata tertimbang {n_unique_scenes} adegan unik "
+            f"(1Q3: 8.63 s · E43A: 5.96 s)"
         )
 
     # ROW 2 — 4 Primary Bento KPI Cards
@@ -68,7 +76,7 @@ def render() -> None:
         render_kpi_card(
             "Total Unique Visitors",
             f"{unique_scene_visitors}" if unique_scene_visitors else "N/A",
-            "2 adegan ritel unik (1Q3: 107 + E43A: 34). Video 1xe = duplikat resolusi E43A.",
+            visitors_sub,
             accent="#38bdf8",
             badge=("YOLOv8n", "info"),
         )
