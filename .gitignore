@@ -1,66 +1,80 @@
+# =========================================================
+# RetailSense — .gitignore
+# =========================================================
 
-# Python
+# ---------- Python ----------
 __pycache__/
 *.py[cod]
 *.pyd
 *.so
 *$py.class
+*.egg-info/
+build/
+dist/
 
-# Virtual environments
+# ---------- Virtual environments ----------
 .venv/
 venv/
 env/
 ENV/
 .conda/
 
-# Environment variables and secrets
+# ---------- Environment variables & secrets ----------
 .env
 .env.*
 .envrc
 .streamlit/secrets.toml
 .pypirc
 
-# IDE
+# ---------- IDE ----------
 .vscode/
 .idea/
 
-# Streamlit
-.streamlit/secrets.toml
-
-# Logs and temporary files
+# ---------- Logs & temporary ----------
 logs/
 *.log
 tempCodeRunnerFile.py
 
-# Private datasets
-data/raw/
-data/processed/
-
-# Videos
-videos/
-data/videos/
-data/exports/vision/
-
-# Database
-*.db
-*.sqlite
-*.sqlite3
-
-# Sensitive evaluation outputs
-reports/classification_misclassifications.csv
-reports/regression_test_predictions.csv
-reports/regression_top_errors.csv
-reports/vision_all_sessions.json
-
-# Testing and cache
+# ---------- Notebook / cache ----------
+.ipynb_checkpoints/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
 htmlcov/
-.ipynb_checkpoints/
 
-# Build files
-build/
-dist/
-*.egg-info/
+# ---------- Private datasets ----------
+data/raw/
+data/processed/
+
+# ---------- Videos ----------
+videos/
+data/videos/
+data/exports/vision/
+
+# ---------- Other exports (CSV/JSON dari halaman Reports) ----------
+data/exports/*
+!data/exports/.gitkeep
+
+# ---------- Database ----------
+*.db
+*.sqlite
+*.sqlite3
+
+# ---------- Models (opsional: hapus blok ini kalau ingin model ikut repo) ----------
+models/*.joblib
+models/**/*.joblib
+models/*.pt
+models/**/*.pt
+models/*.pth
+models/**/*.pth
+
+# ---------- Sensitive evaluation outputs ----------
+reports/classification_misclassifications.csv
+reports/regression_test_predictions.csv
+reports/regression_top_errors.csv
+reports/vision_all_sessions.json
+
+# ---------- Raw RSS / HTML (opsional) ----------
+data/external/raw/
+data/external/*.html
